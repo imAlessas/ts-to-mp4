@@ -50,10 +50,10 @@ def convert_ts_to_mp4():
     ))
     
     # Check if ffmpeg is available
-    ffmpeg_path = script_dir / "ffmpeg.exe"
-    if ffmpeg_path.exists():
+    ffmpeg_path = script_dir / ("ffmpeg.exe" if os.name == "nt" else "ffmpeg")
+    if ffmpeg_path.is_file() and (os.name == "nt" or os.access(ffmpeg_path, os.X_OK)):
         ffmpeg_cmd = str(ffmpeg_path)
-        console.print("[green]✓[/green] Using ffmpeg.exe from script folder.")
+        console.print(f"[green]✓[/green] Using {ffmpeg_path.name} from script folder.")
     else:
         ffmpeg_cmd = "ffmpeg"
         console.print("[green]✓[/green] Using ffmpeg from system PATH.")
@@ -102,7 +102,7 @@ def convert_ts_to_mp4():
                     error_count += 1
             except FileNotFoundError:
                 console.print("[bold red]✗ Error:[/bold red] ffmpeg is not installed.")
-                console.print("[yellow]Download ffmpeg.exe and place it in this folder, or add to PATH.[/yellow]")
+                console.print("[yellow]Install ffmpeg (Ubuntu: sudo apt install ffmpeg) or place the binary in this folder.[/yellow]")
                 console.print(f"[cyan]Download: https://ffmpeg.org/download.html[/cyan]")
                 return
             except Exception as e:

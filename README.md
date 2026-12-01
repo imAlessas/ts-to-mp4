@@ -29,7 +29,9 @@ Converts all `.ts` files in the `source` folder to MP4 in a `converted` folder. 
    - Download the `ffmpeg.exe` asset from the latest release.
    - Place `ffmpeg.exe` in the **same folder as the script**.  
 
-4. Put your `.ts` files in `../source` relative to the script, then double-click on `convert.bat` file: to start the conversion
+   **Linux (Ubuntu):** skip the download and run `sudo apt install ffmpeg python3-pip`, then `pip install -r requirements.txt`. Put your `.ts` files in `source` and run `./convert.sh`.
+
+4. (Windows) Put your `.ts` files in `../source` relative to the script, then double-click on `convert.bat` file: to start the conversion
 
 ---
 
